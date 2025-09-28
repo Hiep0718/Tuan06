@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util" xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd"> <!-- bean definitions here -->
+    <bean id="clazz1" class="fit.iuh.entity.Clazz">
+        <property name="id" value="DHKTPM18B"/>
+        <property name="name" value="Dai hoc ky thuat phan mem 18B"/>
+    </bean>
+    <bean id="student1" class="fit.iuh.entity.Student">
+        <property name="id" value="1"/>
+        <property name="name" value="Nguyen Van A"/>
+        <property name="clazz" ref="clazz1"/>
+    </bean>
+    <bean id="student2" class="fit.iuh.entity.Student">
+        <constructor-arg name="id" value="2"/>
+        <constructor-arg name="name" value="Tran Thi B"/>
+        <constructor-arg name="clazz" ref="clazz1"/>
+    </bean>
+    <bean id="address1" class="fit.iuh.entity.Address">
+        <property name="city" value="HCM"/>
+        <property name="country" value="Viet Nam"/>
+        <property name="street" value="Le Van Viet"/>
+    </bean>
+    <bean id="address2" class="fit.iuh.entity.Address">
+        <property name="country" value="Viet Nam"/>
+        <property name="city" value="HCM"/>
+        <property name="street" value="Nguyen Dinh Chieu"/>
+    </bean>
+    <bean id="person" class="fit.iuh.entity.Person">
+        <property name="name" value="Nguyen Van A"/>
+        <property name="age" value="30"/>
+        <property name="addresses">
+            <list>
+                <ref bean="address1"/>
+                <ref bean="address2"/>
+            </list>
+        </property>
+        <property name="emailes">
+            <list>
+                <value>a1@gmail.com</value>
+                <value>a2@gmail.com</value>
+            </list>
+        </property>
+    </bean>
+<!--    <bean id="classProperties" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">-->
+<!--        <property name="location">-->
+<!--                <value>classpath:class.properties</value>-->
+<!--        </property>-->
+<!--    </bean>-->
+<!--    <bean id="clazz2" class="fit.iuh.entity.Clazz">-->
+<!--        <property name="id" value="DHKTPM18B"/>-->
+<!--        <property name="name" value="${clazz.name}"/>-->
+<!--    </bean>-->
+    <bean id="employee" class="fit.iuh.entity.Employee">
+        <property name="id" value="1"/>
+        <property name="name" value="Nguyen Van A"/>
+        <property name="address" ref="address1"/>
+    </bean>
+</beans>
